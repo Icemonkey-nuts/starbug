@@ -28,6 +28,20 @@
 		master = null
 	return ..()
 
+/// A damaged floor doesn't cut the wire that's already there, so look for the knot even on a cracked or burnt tile.
+/obj/machinery/power/terminal/connect_to_network()
+	var/turf/simulated/floor/floor_turf = loc
+	if(!istype(floor_turf))
+		return ..()
+	for(var/obj/structure/cable/knot in floor_turf)
+		if(knot.d1 != NO_DIRECTION)
+			continue
+		if(!knot.powernet)
+			return FALSE
+		knot.powernet.add_machine(src)
+		return TRUE
+	return FALSE
+
 /obj/machinery/power/terminal/update_icon_state()
 	. = ..()
 	var/turf/T = get_turf(src)
