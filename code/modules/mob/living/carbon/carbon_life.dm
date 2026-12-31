@@ -88,7 +88,7 @@
 		//Breathe from internal
 		breath = get_breath_from_internal(BREATH_VOLUME)
 
-		if(!breath)
+		if(!breath && (!internal || internal.air_contents.total_moles()))
 
 			if(isobj(loc)) //Breathe from loc as object
 				var/obj/loc_as_obj = loc
