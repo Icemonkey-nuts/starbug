@@ -1007,7 +1007,7 @@ GLOBAL_LIST_INIT(aalarm_modes, list(
 						message_admins("[key_name_admin(usr)] attempted to href edit vars on [src]!!!")
 						return
 					var/datum/tlv/tlv = TLV[env]
-					var/newval = tgui_input_number(usr, "Enter [varname] for [env]", "Alarm triggers", tlv.vars[varname], round_value = FALSE)
+					var/newval = tgui_input_number(usr, "Enter [varname] for [env]", "Alarm triggers", tlv.vars[varname], min_value = -1, round_value = FALSE)
 					if(isnull(newval) || ..()) // No setting if you walked away
 						return
 					if(newval < 0)
