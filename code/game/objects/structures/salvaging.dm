@@ -41,7 +41,7 @@
 
 /obj/structure/salvageable/deconstruct(mob/living/user, obj/item/tool)
 	. = ..()
-	if(.)
+	if(. || !isliving(user)) // Shot or smashed instead of salvaged, so there is no user
 		return FALSE
 	user.visible_message(SPAN_NOTICE("[user] starts slicing [src]."), \
 					SPAN_NOTICE("You start salvaging anything useful from [src]..."))
