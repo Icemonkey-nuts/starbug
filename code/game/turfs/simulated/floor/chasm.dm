@@ -29,6 +29,7 @@
 		/obj/effect/abstract,
 		/obj/effect/ebeam,
 		/obj/effect/spawner,
+		/obj/effect/sliding_puzzle/lavaland, // invisible, and it builds its own floor once everything has loaded
 		/obj/structure/railing,
 		/obj/machinery/atmospherics/pipe/simple,
 		/obj/effect/projectile,
