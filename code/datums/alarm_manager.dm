@@ -25,10 +25,11 @@ GLOBAL_DATUM_INIT(alarm_manager, /datum/alarm_manager, new())
 		if(I == A.name)
 			var/list/alarm = L[I]
 			var/list/sources = alarm[3]
-			if(!(alarmsource.UID() in sources))
-				sources += alarmsource.UID()
+			sources[alarmsource.UID()] = A
 			return TRUE
-	L[A.name] = list(get_area_name(A, TRUE), O, list(alarmsource.UID()))
+	var/list/new_sources = list()
+	new_sources[alarmsource.UID()] = A
+	L[A.name] = list(get_area_name(A, TRUE), O, new_sources)
 	SEND_SIGNAL(GLOB.alarm_manager, COMSIG_TRIGGERED_ALARM, class, A, O, alarmsource)
 	return TRUE
 
@@ -39,14 +40,12 @@ GLOBAL_DATUM_INIT(alarm_manager, /datum/alarm_manager, new())
 		if(I == A.name)
 			var/list/alarm = L[I]
 			var/list/srcs  = alarm[3]
-			// Air alarm calls fire alarm and sets itself as origin
-			// If player manually reset fire alarm, it won't be deleted, so we check it by air alarm in area
-			if(class == "Fire" && !srcs.Find(origin.UID()))
-				for(var/obj/air_alarm in A.air_alarms)
-					if(srcs.Find(air_alarm.UID()))
-						srcs -= air_alarm.UID()
-			else
-				srcs -= origin.UID()
+			srcs -= origin.UID()
+			// A fire or air reset covers the whole room, so forget every alarm that raised it from in there
+			if(class == "Fire" || class == "Atmosphere")
+				for(var/source_uid in srcs)
+					if(srcs[source_uid] == A)
+						srcs -= source_uid
 			if(!length(srcs))
 				cleared = TRUE
 				L -= I
