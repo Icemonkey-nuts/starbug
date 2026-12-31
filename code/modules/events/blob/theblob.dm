@@ -144,6 +144,8 @@ GLOBAL_LIST_EMPTY(blob_minions)
 
 /obj/structure/blob/proc/ConsumeTile()
 	for(var/atom/A in loc)
+		if(!A.initialized) // Still loading in with the map, so it isn't ready to take damage
+			continue
 		A.blob_act(src)
 	if(iswallturf(loc))
 		loc.blob_act(src) //don't ask how a wall got on top of the core, just eat it
