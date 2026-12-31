@@ -100,7 +100,7 @@
 		PCWJ_ADD_ITEM(/obj/item/food/sliced/watermelon),
 		PCWJ_ADD_PRODUCE(/obj/item/food/grown/apple),
 		PCWJ_ADD_PRODUCE(/obj/item/food/grown/grapes),
-		PCWJ_ADD_PRODUCE(/obj/item/food/grown/banana),
+		PCWJ_ADD_PRODUCE(/obj/item/food/grown/banana, exclude_reagents = list("potassium")),
 		PCWJ_ADD_PRODUCE(/obj/item/food/grown/banana),
 	)
 
@@ -124,7 +124,7 @@
 		PCWJ_ADD_PRODUCE(/obj/item/food/grown/watermelon),
 		PCWJ_ADD_PRODUCE(/obj/item/food/grown/apple),
 		PCWJ_ADD_PRODUCE(/obj/item/food/grown/ambrosia),
-		PCWJ_ADD_PRODUCE(/obj/item/food/grown/banana),
+		PCWJ_ADD_PRODUCE(/obj/item/food/grown/banana, exclude_reagents = list("potassium")),
 		PCWJ_ADD_PRODUCE(/obj/item/food/grown/citrus/orange),
 		PCWJ_ADD_PRODUCE(/obj/item/food/grown/citrus/lemon),
 	)
