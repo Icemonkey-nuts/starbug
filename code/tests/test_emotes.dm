@@ -46,4 +46,31 @@
 
 	return bound_emotes
 
+/// "themselves" has "them" inside it, so the order the words are swapped in matters.
+/datum/game_test/room_test/emote_pronouns/Run()
+	var/datum/test_puppeteer/player = new(src)
+	var/mob/living/carbon/human/puppet = player.puppet
+	puppet.emote_cooldown_override = 0
 
+	check_hug(player, MALE, "hugs himself.")
+	check_hug(player, FEMALE, "hugs herself.")
+	check_hug(player, PLURAL, "hugs themselves.")
+
+	puppet.change_gender(MALE)
+	puppet.emote("cross", intentional = TRUE)
+	TEST_ASSERT_LAST_CHATLOG(player, "crosses his arms.")
+	puppet.emote("hug", message = "Friend", intentional = TRUE)
+	TEST_ASSERT_LAST_CHATLOG(player, "hugs Friend.")
+	puppet.custom_emote(EMOTE_VISIBLE, "tells them to help themselves.", TRUE)
+	TEST_ASSERT_LAST_CHATLOG(player, "tells them to help themselves.")
+
+	// Nobody can tell he's a man through these.
+	puppet.equip_to_slot_or_del(new /obj/item/clothing/mask/gas(puppet), ITEM_SLOT_MASK)
+	puppet.equip_to_slot_or_del(new /obj/item/clothing/suit/bio_suit(puppet), ITEM_SLOT_OUTER_SUIT)
+	check_hug(player, MALE, "hugs themselves.")
+
+/datum/game_test/room_test/emote_pronouns/proc/check_hug(datum/test_puppeteer/player, gender, expected)
+	var/mob/living/carbon/human/puppet = player.puppet
+	puppet.change_gender(gender)
+	puppet.emote("hug", intentional = TRUE)
+	TEST_ASSERT_LAST_CHATLOG(player, expected)
